@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M4NS GFX | Creative Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080808;
+  --surface: #111;
+  --accent: #c6ff00;
+  --text: #fff;
+  --muted: #999;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1150px, 90%);
+  margin: auto;
+}
+
+/* NAVBAR */
+
+nav {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #222;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-btn {
+  border: 1px solid var(--accent);
+  padding: 12px 20px;
+  border-radius: 4px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 680px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding: 100px 0;
+}
+
+.tag {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 9vw, 115px);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -7px;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero-desc {
+  max-width: 450px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 16px 25px;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 3px;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #000;
+}
+
+.btn-outline {
+  border: 1px solid #444;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+/* SECTIONS */
+
+section {
+  padding: 100px 0;
+}
+
+.section-label {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-size: clamp(35px, 5vw, 55px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  margin-bottom: 45px;
+}
+
+.section-title span { color: var(--accent); }
+
+/* PROJECTS */
+
+.projects {
+  background: #0d0d0d;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.project-card {
+  background: var(--surface);
+  overflow: hidden;
+  border: 1px solid #222;
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--accent);
+}
+
+.project-image {
+  width: 100%;
+  aspect-ratio: 16/10;
+  background: #191919;
+  overflow: hidden;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.project-card:hover img {
+  transform: scale(1.05);
+}
+
+.project-info {
+  padding: 22px;
+}
+
+.project-info h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.project-info p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* SERVICES */
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  padding: 35px 25px;
+  border: 1px solid #252525;
+  background: #101010;
+  min-height: 220px;
+  transition: .3s;
+}
+
+.service-card:hover {
+  border-color: var(--accent);
+}
+
+.service-number {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.service-card h3 {
+  font-size: 21px;
+  margin: 30px 0 12px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ABOUT */
+
+.about {
+  background: #0d0d0d;
+}
+
+.about-content {
+  max-width: 750px;
+}
+
+.about-content p {
+  color: #aaa;
+  font-size: 16px;
+  line-height: 2;
+}
+
+/* CONTACT */
+
+.contact {
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: clamp(40px, 7vw, 80px);
+  font-weight: 900;
+  letter-spacing: -4px;
+  margin-bottom: 20px;
+}
+
+.contact h2 span { color: var(--accent); }
+
+.contact p {
+  color: var(--muted);
+  margin-bottom: 35px;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid #222;
+  padding: 30px 0;
+  color: #777;
+  font-size: 12px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .8s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+  nav { height: 70px; }
+
+  .nav-links { display: none; }
+
+  .hero {
+    min-height: 600px;
+    padding: 80px 0;
+  }
+
+  .hero h1 {
+    letter-spacing: -4px;
+  }
+
+  .project-grid,
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section { padding: 75px 0; }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<nav>
+  <a href="#" class="logo">M4NS<span>.</span></a>
+
+  <div class="nav-links">
+    <a href="#home">HOME</a>
+    <a href="#work">WORK</a>
+    <a href="#services">SERVICES</a>
+    <a href="#about">ABOUT</a>
+  </div>
+
+  <a href="#contact" class="nav-btn">LET'S TALK ↗</a>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+  <div class="tag">CREATIVE DESIGNER / VISUAL ARTIST</div>
+
+  <h1>
+    DESIGN<br>
+    THAT<br>
+    <span>STANDS OUT.</span>
+  </h1>
+
+  <p class="hero-desc">
+    I create high-impact thumbnails, stunning visuals
+    and digital experiences that capture attention
+    and make brands unforgettable.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#work" class="btn btn-primary">EXPLORE MY WORK ↗</a>
+    <a href="#contact" class="btn btn-outline">CONTACT ME</a>
+  </div>
+</header>
+
+</div>
+
+<!-- WORK -->
+
+<section class="projects" id="work">
+<div class="container">
+
+  <div class="section-label">01 / SELECTED WORK</div>
+  <h2 class="section-title">FEATURED <span>PROJECTS.</span></h2>
+
+  <div class="project-grid">
+
+    <article class="project-card reveal">
+      <div class="project-image">
+        <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?w=900" alt="Creative video production">
+      </div>
+      <div class="project-info">
+        <h3>YouTube Thumbnails</h3>
+        <p>Thumbnail Design / Digital Art</p>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-image">
+        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=900" alt="Gaming visual design">
+      </div>
+      <div class="project-info">
+        <h3>Gaming Visuals</h3>
+        <p>Gaming / Creative Compositions</p>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-image">
+        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=900" alt="Graphic design">
+      </div>
+      <div class="project-info">
+        <h3>Brand Design</h3>
+        <p>Branding / Graphic Design</p>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-image">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900" alt="Creative workspace">
+      </div>
+      <div class="project-info">
+        <h3>Creative Projects</h3>
+        <p>Posters / Social Media Design</p>
+      </div>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+<div class="container">
+
+  <div class="section-label">02 / WHAT I DO</div>
+  <h2 class="section-title">MY <span>SERVICES.</span></h2>
+
+  <div class="service-grid">
+
+    <div class="service-card reveal">
+      <div class="service-number">01</div>
+      <h3>Thumbnail Design</h3>
+      <p>High-impact YouTube thumbnails designed to attract clicks and attention.</p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-number">02</div>
+      <h3>Photo Manipulation</h3>
+      <p>Creative compositions, realistic edits and advanced Photoshop artwork.</p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-number">03</div>
+      <h3>Social Media Design</h3>
+      <p>Professional graphics, posters and digital creatives for brands.</p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+<div class="container">
+
+  <div class="section-label">03 / ABOUT ME</div>
+  <h2 class="section-title">BEHIND THE <span>PIXELS.</span></h2>
+
+  <div class="about-content">
+    <p>
+      I'm M4NS GFX, a creative graphic designer
+      specializing in YouTube thumbnails, photo
+      manipulation and digital artwork.
+
+      My approach combines creativity, composition,
+      color theory and attention to detail to create
+      visuals that stand out in a crowded digital world.
+    </p>
+  </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+<div class="container">
+
+  <div class="section-label">04 / GET IN TOUCH</div>
+
+  <h2>LET'S CREATE<br><span>SOMETHING.</span></h2>
+
+  <p>Have a project in mind? Let's make it happen.</p>
+
+  <a href="mailto:your@email.com" class="btn btn-primary">
+    EMAIL ME ↗
+  </a>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container footer-content">
+  <div>© 2026 M4NS GFX. ALL RIGHTS RESERVED.</div>
+  <div>DESIGNED WITH CREATIVITY.</div>
+</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>
